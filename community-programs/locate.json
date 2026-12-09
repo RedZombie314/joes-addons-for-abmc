@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "graph": {
+    "id": "prog_8bd4feb6-c9bf-49b9-922d-35fe221d432c",
+    "name": "locate",
+    "entryNodeId": "n4f42501065b447fa9b1759700b64fbea",
+    "broadcastEntries": [],
+    "parameters": [],
+    "nodes": {
+      "n157a153b3cf94584bed80c7a2abeafbc": {
+        "id": "n157a153b3cf94584bed80c7a2abeafbc",
+        "type": "PROGRAM_ENTRY",
+        "x": 100.0,
+        "y": 80.0,
+        "nextId": "n4f42501065b447fa9b1759700b64fbea"
+      },
+      "n4f42501065b447fa9b1759700b64fbea": {
+        "id": "n4f42501065b447fa9b1759700b64fbea",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 190.0,
+        "nextId": "n86f62bdc15b949aebaf13d27f46db9c8",
+        "template": "locate structure stronghold"
+      },
+      "n86f62bdc15b949aebaf13d27f46db9c8": {
+        "id": "n86f62bdc15b949aebaf13d27f46db9c8",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 300.0,
+        "nextId": "n5832163cfd6a4a41a28187064195208e",
+        "template": "execute positioned ~~located align xz run forceload add ~-148 ~-148 ~-1 ~151"
+      },
+      "n5832163cfd6a4a41a28187064195208e": {
+        "id": "n5832163cfd6a4a41a28187064195208e",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 410.0,
+        "nextId": "n10ee5881f73d416aa5e598be8a0b68c0",
+        "template": "execute positioned ~~located align xz run forceload add ~ ~-148 ~151 ~151"
+      },
+      "n10ee5881f73d416aa5e598be8a0b68c0": {
+        "id": "n10ee5881f73d416aa5e598be8a0b68c0",
+        "type": "WAIT",
+        "x": 100.0,
+        "y": 520.0,
+        "nextId": "nd971e825577a4d3da75d82545eae040b",
+        "ticks": {
+          "expr": "200"
+        }
+      },
+      "nd971e825577a4d3da75d82545eae040b": {
+        "id": "nd971e825577a4d3da75d82545eae040b",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 630.0,
+        "nextId": "n28c25221463d4207981ee7def0788b4a",
+        "template": "execute positioned ~~located align xz positioned ~-142 -62 ~-142 run summon minecraft:marker ~ ~ ~ {Tags:[\"jafa_pr_seed\",\"jafa_pr_tmp\"]}"
+      },
+      "n28c25221463d4207981ee7def0788b4a": {
+        "id": "n28c25221463d4207981ee7def0788b4a",
+        "type": "LOOP",
+        "x": 100.0,
+        "y": 740.0,
+        "nextId": "nd733d71bf03041108f6a53e4f775ba38",
+        "count": {
+          "expr": "96"
+        },
+        "bodyStartId": "nd7fa0a370b444dd0b68d5de5147ddc27"
+      },
+      "nd7fa0a370b444dd0b68d5de5147ddc27": {
+        "id": "nd7fa0a370b444dd0b68d5de5147ddc27",
+        "type": "COMMAND",
+        "x": 320.0,
+        "y": 80.0,
+        "nextId": "n3f6ae388477e437bb3694f2aadf378ae",
+        "template": "execute at @e[type=minecraft:marker,tag=jafa_pr_seed,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:[\"jafa_pr_scan\",\"jafa_pr_tmp\"]}"
+      },
+      "n3f6ae388477e437bb3694f2aadf378ae": {
+        "id": "n3f6ae388477e437bb3694f2aadf378ae",
+        "type": "COMMAND",
+        "x": 320.0,
+        "y": 190.0,
+        "template": "execute as @e[type=minecraft:marker,tag=jafa_pr_seed,limit=1] at @s run tp @s ~ ~4 ~"
+      },
+      "nd733d71bf03041108f6a53e4f775ba38": {
+        "id": "nd733d71bf03041108f6a53e4f775ba38",
+        "type": "LOOP",
+        "x": 100.0,
+        "y": 850.0,
+        "nextId": "nf17a9218655d4d43b511819a7ab5d329",
+        "loopName": "行",
+        "count": {
+          "expr": "49"
+        },
+        "bodyStartId": "n580ba03122c04f4a8f852a80054f7690"
+      },
+      "n580ba03122c04f4a8f852a80054f7690": {
+        "id": "n580ba03122c04f4a8f852a80054f7690",
+        "type": "LOOP",
+        "x": 320.0,
+        "y": 80.0,
+        "nextId": "n9581ca558e074282aec2a671d0da1c63",
+        "loopName": "列",
+        "count": {
+          "expr": "49"
+        },
+        "bodyStartId": "n6c69be31732540fea14ff967fe4d56ef"
+      },
+      "n6c69be31732540fea14ff967fe4d56ef": {
+        "id": "n6c69be31732540fea14ff967fe4d56ef",
+        "type": "COMMAND",
+        "x": 540.0,
+        "y": 80.0,
+        "template": "execute at @e[type=minecraft:marker,tag=jafa_pr_scan] positioned ~$(=(#行-1)*6) ~ ~$(=(#列-1)*6) if predicate {condition:\"minecraft:location_check\",predicate:{structures:\"minecraft:stronghold\"}} run summon minecraft:marker ~-3 ~-2 ~-3 {Tags:[\"jafa_pr_cell\",\"jafa_pr_tmp\"]}"
+      },
+      "n9581ca558e074282aec2a671d0da1c63": {
+        "id": "n9581ca558e074282aec2a671d0da1c63",
+        "type": "WAIT",
+        "x": 320.0,
+        "y": 190.0,
+        "ticks": {
+          "expr": "1"
+        }
+      },
+      "nf17a9218655d4d43b511819a7ab5d329": {
+        "id": "nf17a9218655d4d43b511819a7ab5d329",
+        "type": "LOOP",
+        "x": 100.0,
+        "y": 960.0,
+        "nextId": "nb5911ae4c7e648168dcaa31b93798938",
+        "count": {
+          "expr": "6"
+        },
+        "bodyStartId": "n146ca068ce4a4df1b30208e00948102e"
+      },
+      "n146ca068ce4a4df1b30208e00948102e": {
+        "id": "n146ca068ce4a4df1b30208e00948102e",
+        "type": "LOOP",
+        "x": 320.0,
+        "y": 80.0,
+        "nextId": "n12c7c717ce7d48a282e3e409d4c66c76",
+        "count": {
+          "expr": "4"
+        },
+        "bodyStartId": "n5b4b52752c4941e7a5cb563c976d2c8a"
+      },
+      "n5b4b52752c4941e7a5cb563c976d2c8a": {
+        "id": "n5b4b52752c4941e7a5cb563c976d2c8a",
+        "type": "LOOP",
+        "x": 540.0,
+        "y": 80.0,
+        "nextId": "nd04244eac26a4130a6121d8ce154e2a9",
+        "count": {
+          "expr": "6"
+        },
+        "bodyStartId": "n54c7f7adb7f3496db5c0061efbb88b50"
+      },
+      "n54c7f7adb7f3496db5c0061efbb88b50": {
+        "id": "n54c7f7adb7f3496db5c0061efbb88b50",
+        "type": "COMMAND",
+        "x": 760.0,
+        "y": 80.0,
+        "nextId": "n34058d2ddf77451c83b49c7461eca3a4",
+        "template": "execute at @e[type=minecraft:marker,tag=jafa_pr_cell] if block ~ ~ ~ minecraft:end_portal_frame positioned ~ ~1 ~ if predicate {condition:\"minecraft:location_check\",predicate:{block:{blocks:[\"minecraft:air\",\"minecraft:cave_air\",\"minecraft:void_air\"]}}} if predicate {condition:\"minecraft:location_check\",offsetY:1,predicate:{block:{blocks:[\"minecraft:air\",\"minecraft:cave_air\",\"minecraft:void_air\"]}}} run summon minecraft:marker ~0.5 ~ ~0.5 {Tags:[\"jafa_pr_goal\",\"jafa_pr_tmp\"]}"
+      },
+      "n34058d2ddf77451c83b49c7461eca3a4": {
+        "id": "n34058d2ddf77451c83b49c7461eca3a4",
+        "type": "COMMAND",
+        "x": 760.0,
+        "y": 190.0,
+        "template": "execute as @e[type=minecraft:marker,tag=jafa_pr_cell] at @s run tp @s ~ ~ ~1"
+      },
+      "nd04244eac26a4130a6121d8ce154e2a9": {
+        "id": "nd04244eac26a4130a6121d8ce154e2a9",
+        "type": "COMMAND",
+        "x": 540.0,
+        "y": 190.0,
+        "template": "execute as @e[type=minecraft:marker,tag=jafa_pr_cell] at @s run tp @s ~ ~1 ~-6"
+      },
+      "n12c7c717ce7d48a282e3e409d4c66c76": {
+        "id": "n12c7c717ce7d48a282e3e409d4c66c76",
+        "type": "COMMAND",
+        "x": 320.0,
+        "y": 190.0,
+        "nextId": "n3cd38fd00a7a4190bc74dd2dfe15f34e",
+        "template": "execute as @e[type=minecraft:marker,tag=jafa_pr_cell] at @s run tp @s ~1 ~-4 ~"
+      },
+      "n3cd38fd00a7a4190bc74dd2dfe15f34e": {
+        "id": "n3cd38fd00a7a4190bc74dd2dfe15f34e",
+        "type": "WAIT",
+        "x": 320.0,
+        "y": 300.0,
+        "ticks": {
+          "expr": "1"
+        }
+      },
+      "nb5911ae4c7e648168dcaa31b93798938": {
+        "id": "nb5911ae4c7e648168dcaa31b93798938",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 1070.0,
+        "nextId": "n730b394015264288a0dec6bb5f31e23e",
+        "template": "execute unless entity @e[type=minecraft:marker,tag=jafa_pr_goal,limit=1] run tellraw @s {\"text\":\"本次扫描没有找到上方可站立的末地传送门框架。\",\"color\":\"yellow\"}"
+      },
+      "n730b394015264288a0dec6bb5f31e23e": {
+        "id": "n730b394015264288a0dec6bb5f31e23e",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 1180.0,
+        "nextId": "n0e4a4092403340c4b099b945128c011e",
+        "template": "execute at @e[type=minecraft:marker,tag=jafa_pr_goal,limit=1] run tp @s ~ ~ ~"
+      },
+      "n0e4a4092403340c4b099b945128c011e": {
+        "id": "n0e4a4092403340c4b099b945128c011e",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 1290.0,
+        "nextId": "n0f488725d1dd470a897ff67ca3b094fc",
+        "template": "execute if entity @e[type=minecraft:marker,tag=jafa_pr_tmp,limit=1] run kill @e[type=minecraft:marker,tag=jafa_pr_tmp]"
+      },
+      "n0f488725d1dd470a897ff67ca3b094fc": {
+        "id": "n0f488725d1dd470a897ff67ca3b094fc",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 1400.0,
+        "nextId": "n25a9b75b25754863b5b886c1cf318bd0",
+        "template": "execute positioned ~~located align xz run forceload remove ~-148 ~-148 ~-1 ~151"
+      },
+      "n25a9b75b25754863b5b886c1cf318bd0": {
+        "id": "n25a9b75b25754863b5b886c1cf318bd0",
+        "type": "COMMAND",
+        "x": 100.0,
+        "y": 1510.0,
+        "template": "execute positioned ~~located align xz run forceload remove ~ ~-148 ~151 ~151"
+      }
+    },
+    "description": "从主世界定位要塞，临时强加载附近区块并扫描末地传送门框架，找到后把施法者传送到框架上方。扫描过程中请等待完成；提前停止可能留下标记实体和强加载区块。同一维度请勿同时运行多个实例。"
+  }
+}
